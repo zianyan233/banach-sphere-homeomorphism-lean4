@@ -1,6 +1,6 @@
 # A Machine-Checked Proof in Lean 4 that Every Infinite-Dimensional Banach Space is Homeomorphic to Its Unit Sphere
 
-![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24931561.svg)](https://doi.org/10.5281/zenodo.24931561)
 
 Yuanhongde Wang · December 2026 · cs.LO · Interactive theorem proving and formal verification. [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
@@ -61,6 +61,6 @@ pdflatex -halt-on-error main.tex
 
 ## Citation and licensing
 
-Cite Yuanhongde Wang using the preferred preprint citation in [CITATION.cff](CITATION.cff). The Zenodo DOI is pending. [Deposit metadata](.zenodo.json)
+Cite Yuanhongde Wang using the preferred preprint citation in [CITATION.cff](CITATION.cff) (Zenodo DOI: [`10.5281/zenodo.24931561`](https://doi.org/10.5281/zenodo.24931561)). [Deposit metadata](.zenodo.json)
 
 The Lean sources and verification code use Apache-2.0, matching OMA. The manuscript, bibliography, and PDF are © 2026 Yuanhongde Wang, licensed under CC BY 4.0. [Code license](LICENSE) · [Paper license](paper/LICENSE)
