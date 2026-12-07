@@ -1,0 +1,377 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={A Machine-Checked Proof in Lean 4 that Every Infinite-Dimensional Banach Space is Homeomorphic to Its Unit Sphere},
+  pdfauthor={Yuanhongde Wang},
+  pdfsubject={Interactive theorem proving and formal verification (cs.LO)}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\homeo}{\mathrel{\cong}}
+\newcommand{\source}[2]{\href{https://github.com/lefttosolve2/open-math-agents/blob/023aa01b30ce4edabeab5dd7ab39dc22249c4288/proofs/mo-157725.lean\#L#1}{\id{#2}}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+% The distributed plain-BibTeX bibliography supplies its own ordered labels.
+% Read them on a first run so citations work even before LaTeX has written an aux.
+\ExplSyntaxOn
+\ior_new:N \l_sphere_bbl_ior
+\int_new:N \l_sphere_bib_int
+\file_if_exist:nF {\jobname.aux} {
+  \file_if_exist:nT {\jobname.bbl} {
+    \group_begin:
+    \cs_set_protected:Npn \bibitem #1 {
+      \int_incr:N \l_sphere_bib_int
+      \use:e { \exp_not:N \bibcite {#1} {\int_use:N \l_sphere_bib_int} }
+    }
+    \ior_open:Nn \l_sphere_bbl_ior {\jobname.bbl}
+    \ior_map_inline:Nn \l_sphere_bbl_ior {
+      \tl_if_head_eq_meaning:nNT {#1} \bibitem {#1}
+    }
+    \ior_close:N \l_sphere_bbl_ior
+    \group_end:
+  }
+}
+\ExplSyntaxOff
+
+\title{A Machine-Checked Proof in Lean 4 that Every\\
+Infinite-Dimensional Banach Space\\
+is Homeomorphic to Its Unit Sphere}
+\author{Yuanhongde Wang\\[2pt]
+  {\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $E$ be an infinite-dimensional real or complex Banach space. We present a
+Lean~4 proof that $E$ is homeomorphic to its norm unit sphere, with no
+separability hypothesis. The proof isolates a closed subspace $Y$ with a
+Schauder basis inside a hyperplane of $E$. A continuous section of the
+quotient map leaves the quotient factor available throughout, so only $Y$
+needs countably many coordinates. To show that $Y$ absorbs a real line, the
+formalization compares two renormed spheres inside Hilbert cubes. This
+comparison requires control of both a sequence of homeomorphisms and its
+inverses. We describe the interfaces between these constructions and audit
+the proof merged for MathOverflow question~157725. The artifact contains
+240 theorem and lemma declarations. Lean reports only propositional
+extensionality, classical choice, and quotient soundness for its conclusion.
+\end{abstract}
+\begin{center}\small Interactive theorem proving $\cdot$ Formal verification $\cdot$ cs.LO\end{center}
+
+\section{The statement and its provenance}
+Write $S(E)=\{x\in E:\norm{x}=1\}$ with its subspace topology and write
+$\homeo$ for homeomorphism. In finite dimensions the sphere is compact and a
+nonzero normed space is unbounded. In infinite dimensions the sphere can
+have the topology of the whole space. Pe{\l}czy{\'n}ski and Bessaga state
+the Banach-space result explicitly in Theorem~13.11(i) of their survey
+\cite{pb}. Bessaga proved the stronger smooth equivalence for Hilbert
+spaces in 1966 \cite{bessaga}. Kadec's 1966 classification identifies all
+separable infinite-dimensional Banach spaces up to homeomorphism, with a
+full proof published in 1967 \cite{kadec,kadecfull}. The contribution here
+is a formalization and an account of its certified proof engineering.
+
+The MathOverflow question by \textsf{dankan257} asks about four cases,
+varying the scalar field and separability \cite{mo}. Open Math Agents
+(OMA) records the Lean statement under \textsf{@journeyseeker29-dotcom}
+\cite{statement}. The solution was submitted as \textsf{@zianyan233} and
+merged in \textsf{lefttosolve2/open-math-agents} as PR~213752
+\cite{proof}. The theorem uses Lean~4 and Mathlib \cite{lean,mathlib}.
+Its mathematical content is the conjunction, for
+$\mathbb K=\R$ and $\mathbb K=\C$, of the following assertion.
+\[
+ \forall\, E\text{ a }\mathbb K\text{-Banach space in }\mathsf{Type},\quad
+ \neg\mathrm{FiniteDimensional}_{\mathbb K}(E)
+ \ \Longrightarrow\ \mathrm{Nonempty}\bigl(E\simeq_{\mathrm t} S(E)\bigr).
+\]
+The structure assumptions in Lean are \id{NormedAddCommGroup E},
+\id{NormedSpace} over the given field, and \id{CompleteSpace E}. The
+sphere is the subtype associated to \id{Metric.sphere (0 : E) 1}.
+A term of \id{Homeomorph} bundles two maps, inverse laws, and continuity
+in both directions. The outer \id{Nonempty} places the existence claim in
+\id{Prop}. The binder \id{E : Type} fixes universe zero. Within that
+universe the theorem ranges over arbitrary density character.
+
+\section{How a separable factor suffices}
+The reduction can be read backwards from the last composition. A nonzero
+real functional splits off a line, so $E\homeo H\times\R$ for a closed
+infinite-dimensional hyperplane $H$. A second construction gives
+$S(E)\homeo H$. To connect the two it remains to absorb the line in $H$.
+Choose a closed basic-sequence subspace $Y\subset H$ and put $D=H/Y$.
+The topological splitting $H\homeo Y\times D$ reduces absorption to
+$Y\homeo Y\times\R$. In particular the proof never needs coordinates on
+$D$. Once $Y\homeo\ell^2$ is available, the head and tail of a square-summable
+sequence absorb the line. In symbols the last composition is
+\[
+ E\homeo H\times\R\homeo (Y\times D)\times\R
+   \homeo (Y\times\R)\times D\homeo Y\times D\homeo H\homeo S(E).
+\]
+The middle steps are topological. Assuming that every closed $Y$ admits a
+bounded linear complement in $H$ would impose an extra hypothesis.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Module & Main construction & Source lines & Theorems and lemmas\\
+\midrule
+1 & Scalar restriction and a hyperplane & 22--95 & 2\\
+2 & Mazur basic sequence & 98--478 & 4\\
+3 & Bessaga point deletion and sphere charts & 480--1611 & 32\\
+4 & Bartle--Graves splitting & 1614--1822 & 1\\
+5 & Coordinate Kadec norm and sphere image & 1825--3147 & 55\\
+6 & Keller homeomorphism and application & 3150--4608 & 39\\
+7 & Compact $Z$-sets and estimated extension & 4617--8548 & 91\\
+8 & Cap-set uniqueness, shift and absorption & 8554--9341 & 15\\
+ & Exported real/complex conjunction & 9347--9351 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The eight modules are sections of one source file. The count for Module~6
+includes the two declarations applying its result just after
+\id{end Module6}. Counts include private lemmas and exclude local
+\id{have} proofs. A construction packaged as a \id{def}, such as a
+homeomorphism with inverse laws, contributes no theorem to this count.
+
+\subsection{From scalar restriction to a basic sequence (Modules 1 and 2)}
+Starting with a complex space, \source{24}{real_of_complex} installs
+\id{NormedSpace.restrictScalars} and the real--complex scalar tower. A
+finite real spanning set would also span over $\C$ because the complex
+span contains the real span. The underlying norm and metric already give
+the required sphere and completeness. Over $\R$, Hahn--Banach supplies a
+functional $\varphi$ and a vector $x_0$ with $\varphi(x_0)=1$. The map
+$x\mapsto(x-\varphi(x)x_0,\varphi(x))$ gives a continuous linear
+equivalence $E\simeq_L\ker\varphi\times\R$. Its kernel is complete by
+closedness and infinite-dimensional by the equivalence.
+
+Mazur's induction chooses a unit vector almost transverse to each
+finite initial span $V$. A finite cover of $S(V)$ gives finitely many
+norming functionals. Their common kernel contains a new unit vector $v$,
+for which $\norm{u+tv}\ge(1-\varepsilon)\norm u$ on $V$. Summable losses
+in successive choices bound every initial-sum projection. The interface
+\source{100}{BasicSeq} records the closed span $Y$, its completeness, unit
+vectors $e_n$, coordinate functionals $f_n$ with $\norm{f_n}\le4$, and
+bounded linear maps $P_n$ satisfying
+\[
+  f_n(e_m)=\delta_{nm},\qquad
+  P_n y=\sum_{k<n}f_k(y)e_k,\qquad
+  \norm{P_n y}\le2\norm y,\qquad P_n y\longrightarrow y .
+\]
+These bounds serve two later proofs. The functionals define an auxiliary
+norm for point deletion, and their common bound puts the renormed ball in a
+fixed countable cube.
+
+\subsection{Deleting a point and splitting a quotient (Modules 3 and 4)}
+Module~3 constructs a continuous auxiliary norm $\omega\le\norm{\cdot}$
+on $H$. It takes the infimum, over finitely supported real sequences $t$,
+of $\norm{x-\sum t_ke_k}+\sum c_k|t_k|$. Positive weights $c_k$ are
+chosen so that a sequence of partial sums of $a_ke_k$ is Cauchy for
+$\omega$ but has no limit in $H$ for that norm. The record
+\source{516}{BessagaOmega} carries the estimates and the no-limit proof.
+Interpolating the sums along dyadic times gives a curve $p(t)$ for $t>0$.
+The map $w\mapsto w-p(\omega(w))$ takes $H\setminus\{0\}$ onto $H$. To
+invert it at $y$, the proof solves $t=\omega(y+p(t))$ by a contraction
+on the nonnegative real half-line. The no-limit property rules out the
+fixed point $t=0$. This use of incompleteness occurs in an auxiliary norm
+while the resulting maps are continuous in the original topology.
+
+On $H\times\R$ the proof uses the level surface
+$\omega(h)^2+t^2=1$. Radial rescaling identifies it with $S(E)$.
+Stereographic coordinates transfer point deletion to that surface. The
+removal map agrees with the identity on a hemisphere, which proves
+continuity at the pole omitted by its defining chart. The north chart then
+yields \source{1602}{sphere_homeomorph_hyperplane}.
+
+Module~4 supplies the continuous right inverse of the quotient
+$q:H\to H/Y$ used in the factorization \cite{bg}. A partition of unity
+on the punctured quotient combines local lifts into a continuous map $g$,
+extended by zero. It satisfies $\norm{g(z)}\le4\norm z$ and
+$\norm{z-q(g(z))}\le\norm z/2$. Starting at $r_0=z$, define
+$r_{n+1}=r_n-q(g(r_n))$. The series $s(z)=\sum_n g(r_n)$ converges
+locally uniformly by the geometric residual bound. Applying $q$ to a
+partial sum gives $z-r_n$, hence $qs=\mathrm{id}$. The two maps in
+\source{1616}{bartle_graves_split} are
+\[
+  x\longmapsto(x-s(qx),qx),\qquad (y,z)\longmapsto y+s(z).
+\]
+The first component carries a proof of membership in $Y$. This is where
+the equation $qs=\mathrm{id}$ enters the Lean term even before its inverse
+laws are checked.
+
+\section{Comparing spheres inside the Hilbert cube}
+\subsection{The Kadec norm and the compactification (Module 5)}
+Let $B(y)=\sup_n\norm{P_n y}$. On the subspace $Y$ the implementation uses
+\[
+   K(y)=B(y)+\sum_{n\ge0}2^{-(n+1)}B(y-P_ny),
+   \qquad \norm y\le K(y)\le6\norm y .
+\]
+The lemma \source{2351}{kadecNorm_tendsto_of_coord} uses the tail term to show
+that coordinatewise
+convergence to $y$, together with convergence of the values of $K$ to
+$K(y)$, implies norm convergence. On the unit sphere the second hypothesis
+holds automatically. Thus $y\mapsto(f_n(y)/4)_n$ identifies that sphere
+homeomorphically with its image $S_{\rm img}$ in $Q=[-1,1]^{\N}$.
+The compact space $K_Y$ is the closure in $Q$ of the image of the
+\emph{closed ball}. The proof shows that $S_{\rm img}$ is a dense
+$G_\delta$ in $K_Y$ and constructs continuous maps from $K_Y$ into
+$S_{\rm img}$ arbitrarily close to the identity. Density on its own would
+only supply approximating points, whereas the later $Z$-set argument
+needs a single continuous approximating map.
+
+\subsection{A finite-stage Keller theorem (Module 6)}
+A \source{3152}{QBody} is a compact convex subset of $Q$, stable under
+scalars of absolute value at most one, containing zero and each coordinate
+vector of length $1/24$. These conditions hold for $K_Y$. They give each
+finite projection $K_n$ a ball about zero, allowing comparison by Minkowski
+gauges. The Keller theorem needed here has the specialized conclusion
+$K_Y\homeo Q$ \cite{keller}. The proof implements a Brown-type
+inverse-limit argument \cite{brown}. For every error tolerance it builds
+$K_{n+1}\homeo K_n\times[-1,1]$ whose first component is within that
+tolerance of coordinate deletion.
+
+A \source{4139}{KellerNode} carries a chart onto the finite cube and a
+positive separation margin $\alpha_n$. Points of $K_n$ at distance at
+least $1/(n+1)$ have images separated by at least $3\alpha_n$. Small
+changes at later stages preserve a coordinate witnessing their separation.
+In the weighted metric $d_Q(x,y)=\sum_n2^{-n}|x_n-y_n|$, the uniform
+error from stage $N$ to the limit is at most $4\cdot2^{-N}$.
+The separation margin gives injectivity of the limit. Surjectivity follows
+by matching an arbitrary finite prefix of a target and using closedness of
+the range. Mathlib turns the continuous bijection from compact $K_Y$ to
+Hausdorff $Q$ into a homeomorphism. The relative problem remains. Each choice of $Y$ gives a distinguished
+sphere image in its copy of $Q$.
+
+\subsection{Estimated extension for compact Z-sets (Module 7)}
+A compact $Z$-set $A\subset Q$ admits, for every $\varepsilon>0$, a
+continuous self-map of $Q$ moving each point less than $\varepsilon$ and
+missing $A$. Compact $Z$-sets are closed under finite union. After pushing
+off the first set, the compact image has positive distance from that set.
+The second push can use less than this gap and the remaining displacement
+budget. The empty cases are discharged separately.
+
+The \source{8083}{estimated_extension_theorem} quantifies the extension
+step. Given $\varepsilon>0$, one can choose $\delta>0$ uniformly over
+compact $Z$-sets $A,B$ and homeomorphisms $f:A\to B$. If
+$d_Q(f(a),a)<\delta$ on $A$, there is a homeomorphism of $Q$ agreeing
+with $f$ on $A$ and moving every cube point less than $\varepsilon$
+\cite{anderson,bp}. The implementation first pushes both sets into
+$(-1,1)^{\N}$. It then uses different parities of tail coordinates to
+encode the source and target injectively, leaving complementary
+coordinates zero. Three shears successively move one tail, the finite
+head, and the other tail. The weighted metric makes the cost of changing
+a distant tail small. The finite head requires the smallness assumption on
+$f$. The order of the quantifiers lets Module~8 choose a motion budget
+\emph{before} asking for an embedding into a cap-set.
+
+\subsection{Cap-set uniqueness and the shift (Module 8)}
+Here a $Q$-cap-set $M$ is a countable union of compact $Z$-sets with an
+absorption property. A compact $Z$-set can be embedded arbitrarily close
+to its inclusion with image a $Z$-set in $M$, fixing a prescribed compact
+part already in $M$. For $M_1=\bigcup A_k$ and $M_2=\bigcup B_k$, even
+and odd steps alternately put $A_k$ into $M_2$ and $B_k$ into $M_1$ under
+the inverse. Estimated extension makes each correction ambient while
+fixing all previously treated pieces. At stage $n$ both the forward and
+inverse maps change by at most $2^{-n}$. Their uniform limits are mutual
+inverses. For $x\in A_k$ the forward values stabilize from stage $2k+1$,
+and for $y\in B_k$ the inverse values stabilize from $2k+2$. Exact stabilization keeps the limit at a point already in the target union,
+even when the union itself fails to be closed. The resulting homeomorphism sends
+$M_1$ onto $M_2$.
+
+For a Keller chart $\Phi:K_Y\to Q$, the relevant cap-set is
+$\Phi(K_Y\setminus S_{\rm img})$. The $G_\delta$ description produces its
+compact pieces, and the near-identity approximations into $S_{\rm img}$
+show they are $Z$-sets. For relative absorption, a small radial
+contraction with factor varying with distance to the fixed compact set
+fixes that set pointwise and sends the remaining points off the sphere
+image. Uniqueness for the complements now restricts to a homeomorphism on
+the two sphere images, the result \source{9063}{kadecSphere_homeomorph}.
+
+The final proof applies this comparison to the basic sequences on
+$Y\times\R$ and $L=\ell^2(\N,\R)$. Module~3 gives
+$Y\homeo S(Y\times\R)$. Radial changes of norm and the comparison just
+proved give $S(Y\times\R)\homeo S(L)$. For $L$, the continuous linear
+equivalence $L\simeq_L L\times\R$ sends $x$ to its tail and $x_0$. Its
+inverse prepends the scalar. With this splitting, Module~3 also gives
+$S(L)\homeo L$. Transporting the shift along $Y\homeo L$ proves
+$Y\homeo Y\times\R$ and closes the real case. Module~1 supplies the
+complex conjunct on the same metric carrier.
+
+\clearpage
+\section{Lean interfaces and the audit}
+\paragraph{Carriers and instances.}
+A point of $Y$, a point of its unit sphere, and a sphere point viewed
+inside $K_Y$ have different Lean types. The one-field structure
+\source{2469}{WithKadecNorm} has underlying value in $Y$ and its own
+norm instance. The identity on values becomes a continuous linear
+equivalence via the two norm bounds. It transports Cauchy sequences to
+the complete original space. When transporting a sphere along a continuous
+linear equivalence $T$, the actual map is $x\mapsto Tx/\norm{Tx}$.
+Injectivity of $T$ and sphere membership establish the nonzero denominator.
+Likewise the full submodule $\top$ has a subtype carrier, so an explicit
+equivalence \id{topCLE} intervenes even for the standard basis of $L$.
+
+\paragraph{Universes and dependent data.}
+The cube is a concrete small type with a real sequence and a proof of the
+coordinate bounds. The final real and complex binders both match the
+upstream \id{Type}. Local tools such as \id{homeo_seq_limit} and
+\id{sphere_homeo_of_cle} accept \id{Type*}, so their arguments can live in
+inferred universes. For finite stages the dimension belongs in the type
+\id{Fin n} of the coordinate index. Storing the next-stage chart and its
+separation estimate together ensures that the estimate refers to exactly
+the map carried through recursion. For a basic sequence the analogous
+dependency is \id{b.compY}, a completeness witness for the particular
+carrier \id{b.Y} chosen in that record.
+
+\paragraph{Reuse and authorship.}
+The proof header identifies Modules~1--6 as independent implementations
+of the classical arguments. Modules~7--8 adapt three axiom-free
+engineering patterns from \textsf{google-deepmind/formal-papers}
+\cite{paperlib,proof}. \id{TorunczykCompactCore} supplies the pattern for
+the compactness gap in the union lemma. \id{HilbertCubeHomogeneous}
+supplies the separation-modulus pattern for limits of small motions.
+\id{CapSetUniqueness} supplies the alternating state and half-step pattern.
+The adaptations live in the submitted file. Its sole direct import is the
+OMA statement module, which imports Mathlib. Generative AI assisted the
+proof development. OpenAI Codex assisted in drafting this paper, preparing
+the repository, and running the verification and typesetting commands.
+
+\paragraph{What Lean checked.}
+The verbatim proof has 523,011 UTF-8 bytes and 9,351 newline-terminated
+lines. Its 240 explicitly named results comprise 9 \id{theorem} and 231
+\id{lemma} declarations. The separate verbatim benchmark statement has
+1,518 bytes, 33 lines and one \id{theorem}. In that file,
+\id{OMA.S_mo_157725.main} ends in \id{sorry}. The export
+\id{OMA.solution} uses \verb|type_of%| to copy its proposition. A second
+file imports the compiled proof and checks the export again against this
+type. The two dependency queries distinguish the admitted benchmark from
+the checked proof. The output for the latter is
+\begin{center}
+\small\ttfamily
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{center}
+In particular, \id{sorryAx} and any additional topological axiom are
+absent. The proof source itself contains zero \id{sorry} terms. Its header
+mentions the word in a comment. This audit concerns the existence of a
+homeomorphism for the stated real and complex spaces. Classical choice in
+selecting vectors, extensions, and limits gives a noncomputable proof.
+
+\paragraph{Reproduction.}
+The artifact contains both source hashes, the check script, and a
+transcript in \id{lean/verification.log}. The run used Lean~4.33.1
+and Mathlib revision \id{0df444a360ea}. The exact proof file exits zero
+under default settings with five style warnings preferring \id{have} to
+\id{haveI}. A second run disables only \id{linter.style.haveILetI} and
+treats warnings as errors. It exits zero with zero warnings. The separate
+statement compilation reports its single expected placeholder warning.
+The transcript includes Lean's expanded type for the checked export alongside
+the axiom reports for both declarations.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

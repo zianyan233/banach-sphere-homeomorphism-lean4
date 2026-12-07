@@ -1,0 +1,81 @@
+Verification started 2026-12-07 11:11:58 UTC
+$ sha256sum mo-157725.lean OMAStatements/S_mo_157725.lean
+3de03febce397a6b5d0f1d46c2ddb091dcd681b8ecd70c5c1e32760d4dc48836  mo-157725.lean
+d431745876a7cb82020a6ea44c543619310729f3e5fd9eb63e5a4fc66f7aa44c  OMAStatements/S_mo_157725.lean
+exit 0
+$ lake --dir /home/zianyan/open-math-agents/.oma/formal-conjectures env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0
+$ git -C /home/zianyan/open-math-agents/.oma/formal-conjectures/.lake/packages/mathlib rev-parse HEAD
+0df444a360eaa60ab8c11dca51a86af692955474
+exit 0
+$ python3 -
+Proof: 523011 bytes, 9351 lines, 9 theorem, 231 lemma, 0 sorry/admit terms
+Statement: 1518 bytes, 33 lines
+exit 0
+Statement context (upstream placeholder)
+$ lake --dir /home/zianyan/open-math-agents/.oma/formal-conjectures env lean -R /home/zianyan/work/banach-sphere-homeomorphism-lean4/lean -o /tmp/tmp.sMv90gjJC5/OMAStatements/S_mo_157725.olean OMAStatements/S_mo_157725.lean
+OMAStatements/S_mo_157725.lean:26:8: warning: declaration uses `sorry`
+exit 0
+Exact proof file, default diagnostics
+$ lake --dir /home/zianyan/open-math-agents/.oma/formal-conjectures env lean --setup=/tmp/tmp.sMv90gjJC5/Proof.json -R /home/zianyan/work/banach-sphere-homeomorphism-lean4/lean mo-157725.lean
+Try this:
+  [apply] abel_nf
+mo-157725.lean:8817:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+mo-157725.lean:8856:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+mo-157725.lean:9187:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+mo-157725.lean:9195:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+mo-157725.lean:9313:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+exit 0
+Default proof warnings: 5
+Exact proof file, excluding the haveI style preference only
+$ lake --dir /home/zianyan/open-math-agents/.oma/formal-conjectures env lean --setup=/tmp/tmp.sMv90gjJC5/Proof.json -R /home/zianyan/work/banach-sphere-homeomorphism-lean4/lean -Dlinter.style.haveILetI=false -DwarningAsError=true -o /tmp/tmp.sMv90gjJC5/Proof.olean mo-157725.lean
+Try this:
+  [apply] abel_nf
+exit 0
+Proof diagnostics with this style setting: 0 warnings, 0 errors.
+$ lake --dir /home/zianyan/open-math-agents/.oma/formal-conjectures env lean --setup=/tmp/tmp.sMv90gjJC5/Audit.json -DwarningAsError=true -R /home/zianyan/work/banach-sphere-homeomorphism-lean4/lean Audit.lean
+OMA.solution : (∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E],
+    ¬FiniteDimensional ℝ E → Nonempty (E ≃ₜ ↑(Metric.sphere 0 1))) ∧
+  ∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E],
+    ¬FiniteDimensional ℂ E → Nonempty (E ≃ₜ ↑(Metric.sphere 0 1))
+'OMA.S_mo_157725.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+Proof dependency audit: 0 sorry (no sorryAx), 0 project-specific axioms.
+Verification finished 2026-12-07 11:14:43 UTC

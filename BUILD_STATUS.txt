@@ -1,0 +1,62 @@
+Build status — verified 7 December 2026 UTC
+
+Lean artifact
+  Proof source     https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/proofs/mo-157725.lean
+  Statement source https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-157725.lean
+  Proof PR         https://github.com/lefttosolve2/open-math-agents/pull/213752
+  Merge revision   023aa01b30ce4edabeab5dd7ab39dc22249c4288
+  Merged at        2026-12-07T03:30:21Z
+  The retrieved sources matched both files at the merge revision.
+
+                         Bytes   Lines   theorem   lemma   sorry terms
+  mo-157725.lean        523011    9351         9     231             0
+  S_mo_157725.lean        1518      33         1       0             1
+
+  Lines include comments and blanks. Counts cover named source declarations,
+  including private lemmas. The proof header mentions sorry in a comment.
+  Proof SHA-256     3de03febce397a6b5d0f1d46c2ddb091dcd681b8ecd70c5c1e32760d4dc48836
+  Statement SHA-256 d431745876a7cb82020a6ea44c543619310729f3e5fd9eb63e5a4fc66f7aa44c
+
+Lean verification
+  Command           ./lean/verify.sh
+  Environment       $HOME/open-math-agents/.oma/formal-conjectures
+  Project revision  9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  Lean              4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  Mathlib           0df444a360eaa60ab8c11dca51a86af692955474 (v4.33.1)
+  Transcript        lean/verification.log
+
+  Verbatim statement      exit 0, one expected warning for its admitted main
+  Verbatim proof          exit 0, five default haveILetI style warnings
+  Verbatim proof          exit 0, zero warnings with only haveILetI disabled
+                          and all remaining warnings promoted to errors
+  Independent type/audit  exit 0, zero warnings
+  #print axioms OMA.solution
+  'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+  The default style warnings occur at lines 8817, 8856, 9187, 9195 and 9313.
+  Lean also prints an informational abel_nf suggestion. The imported statement
+  has sorryAx in its own dependency report. The solution has no dependency on it.
+
+Manuscript
+  Engine            pdfTeX 1.40.25, TeX Live 2023/Debian
+  Bibliography      BibTeX 0.99d, 15 cited entries
+  Starting state    distributed main.bbl present, no main.aux or build logs
+  Working directory paper/
+
+  pdflatex -halt-on-error main.tex   exit 0
+  bibtex main                        exit 0
+  pdflatex -halt-on-error main.tex   exit 0
+  pdflatex -halt-on-error main.tex   exit 0
+
+  Across the four passes: 0 errors, 0 warnings, 0 undefined references or
+  citations, 0 overfull boxes, 0 underfull boxes.
+  Output            paper/main.pdf, 6 A4 pages, 235686 bytes
+  PDF SHA-256       884cad275b51fd8261203e8cbe4970acc08080518b7792025d93c6237f17ff92
+
+Metadata and attribution
+  CITATION.cff validated against the CFF 1.2.0 schema.
+  Zenodo metadata: publication / preprint, cc-by-4.0. DOI pending.
+  ORCID: 0009-0002-0915-1481. Code: Apache-2.0. Paper: CC BY 4.0.
+  The submitted statement credits @journeyseeker29-dotcom, corroborated by
+  its PR #147528 and the OMA activity record. These sources do not establish
+  the suggested attribution to @max-otc.

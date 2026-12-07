@@ -1,0 +1,26 @@
+{
+  "title": "A Machine-Checked Proof in Lean 4 that Every Infinite-Dimensional Banach Space is Homeomorphic to Its Unit Sphere",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "A cs.LO formalization preprint documenting a Lean 4 proof of the classical sphere homeomorphism theorem for infinite-dimensional real and complex Banach spaces. The eight-module proof uses a basic-sequence subspace, a topological quotient splitting, and a Hilbert-cube cap-set comparison. The accompanying Apache-2.0 code reproduces the kernel dependency audit of the solution merged in Open Math Agents PR #213752. The paper is licensed under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["cs.LO", "interactive theorem proving", "formal verification", "Lean 4", "Mathlib", "Banach spaces", "Hilbert cube"],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/213752",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/157725",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

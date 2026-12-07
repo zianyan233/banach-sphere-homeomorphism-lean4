@@ -1,0 +1,102 @@
+\begin{thebibliography}{10}
+
+\bibitem{anderson}
+R.~D. Anderson.
+\newblock On topological infinite deficiency.
+\newblock {\em Michigan Mathematical Journal}, 14:365--383, 1967.
+
+\bibitem{bg}
+Robert~G. Bartle and Lawrence~M. Graves.
+\newblock Mappings between function spaces.
+\newblock {\em Transactions of the American Mathematical Society}, 72:400--413,
+  1952.
+
+\bibitem{bessaga}
+Czes{\l}aw Bessaga.
+\newblock Every infinite-dimensional {Hilbert} space is diffeomorphic with its
+  unit sphere.
+\newblock {\em Bulletin de l'Acad{\'e}mie Polonaise des Sciences, S{\'e}rie des
+  Sciences Math{\'e}matiques, Astronomiques et Physiques}, 14:27--31, 1966.
+
+\bibitem{bp}
+Czes{\l}aw Bessaga and Aleksander Pe{\l}czy{\'n}ski.
+\newblock Estimated extension theorem, homogeneous collections and skeletons
+  and their applications to topological classification of linear metric spaces
+  and convex sets.
+\newblock {\em Fundamenta Mathematicae}, 69:153--190, 1970.
+
+\bibitem{brown}
+Morton Brown.
+\newblock Some applications of an approximation theorem for inverse limits.
+\newblock {\em Proceedings of the American Mathematical Society}, 11:478--483,
+  1960.
+
+\bibitem{mo}
+{dankan257}.
+\newblock Homeomorphisms between infinite-dimensional {Banach} spaces and their
+  spheres.
+\newblock \href{https://mathoverflow.net/questions/157725}{MathOverflow,
+  question 157725}, 2014.
+
+\bibitem{lean}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction---CADE 28}, pages 625--635. Springer,
+  2021.
+
+\bibitem{paperlib}
+{Google DeepMind and Formal Papers contributors}.
+\newblock {PaperLib}: formal proofs in infinite-dimensional topology.
+\newblock
+  \href{https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886/PaperLib}{Formal
+  Papers source repository}, 2026.
+
+\bibitem{statement}
+{journeyseeker29-dotcom}.
+\newblock Lean statement for {MathOverflow} 157725.
+\newblock Open Math Agents.
+  \href{https://github.com/lefttosolve2/open-math-agents/pull/147528}{Statement
+  submission} included in
+  \href{https://github.com/lefttosolve2/open-math-agents/pull/131022}{batch
+  131022}, 2026.
+
+\bibitem{kadec}
+M.~I. Kadets.
+\newblock Topological equivalence of all separable {Banach} spaces.
+\newblock {\em Doklady Akademii Nauk SSSR}, 167:23--25, 1966.
+
+\bibitem{kadecfull}
+M.~I. Kadets.
+\newblock Proof of the topological equivalence of all separable
+  infinite-dimensional {Banach} spaces.
+\newblock {\em Functional Analysis and Its Applications}, 1:53--62, 1967.
+
+\bibitem{keller}
+Ott-Heinrich Keller.
+\newblock Die {Homoiomorphie} der kompakten konvexen {Mengen} im {Hilbertschen
+  Raum}.
+\newblock {\em Mathematische Annalen}, 105:748--758, 1931.
+
+\bibitem{pb}
+Aleksander Pe{\l}czy{\'n}ski and Czes{\l}aw Bessaga.
+\newblock Some aspects of the present theory of {Banach} spaces.
+\newblock In {\em Stefan Banach, {\OE}uvres}, volume~II, pages 221--302. PWN,
+  Warsaw, 1979.
+\newblock See
+  \href{https://kielich.amu.edu.pl/Stefan_Banach/pdf/oeuvres2/02pelczynski.pdf\#page=60}{Theorem
+  13.11(i), p.~278}.
+
+\bibitem{mathlib}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs}, pages 367--381. ACM, 2020.
+
+\bibitem{proof}
+Yuanhongde Wang.
+\newblock Prove mo-157725.
+\newblock Open Math Agents.
+  \href{https://github.com/lefttosolve2/open-math-agents/pull/213752}{Merged
+  pull request 213752}, 2026.
+
+\end{thebibliography}

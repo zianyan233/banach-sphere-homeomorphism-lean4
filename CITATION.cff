@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying formalization preprint using the preferred citation."
+title: "A Machine-Checked Proof in Lean 4 that Every Infinite-Dimensional Banach Space is Homeomorphic to Its Unit Sphere"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - interactive theorem proving
+  - formal verification
+  - infinite-dimensional topology
+preferred-citation:
+  type: unpublished
+  title: "A Machine-Checked Proof in Lean 4 that Every Infinite-Dimensional Banach Space is Homeomorphic to Its Unit Sphere"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  month: 12
+  notes: "Preprint, cs.LO."
+  license: CC-BY-4.0
